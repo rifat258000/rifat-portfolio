@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 250;
+  --fg: 10 10 10;
+  --muted: 113 113 122;
+  --subtle: 244 244 245;
+  --border: 228 228 231;
+  --accent: 10 132 255; /* Apple-ish blue */
+}
+
+.dark {
+  --bg: 10 10 12;
+  --fg: 245 245 247;
+  --muted: 161 161 170;
+  --subtle: 24 24 27;
+  --border: 39 39 42;
+  --accent: 99 179 255;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: rgb(var(--bg) / 0.7);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
