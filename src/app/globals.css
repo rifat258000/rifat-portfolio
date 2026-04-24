@@ -8,7 +8,14 @@
   --muted: 113 113 122;
   --subtle: 244 244 245;
   --border: 228 228 231;
-  --accent: 10 132 255; /* Apple-ish blue */
+  --accent: 10 132 255;
+
+  --c-blue: 10 132 255;
+  --c-violet: 139 92 246;
+  --c-pink: 236 72 153;
+  --c-amber: 251 146 60;
+  --c-green: 34 197 94;
+  --c-teal: 20 184 166;
 }
 
 .dark {
@@ -18,6 +25,13 @@
   --subtle: 24 24 27;
   --border: 39 39 42;
   --accent: 99 179 255;
+
+  --c-blue: 99 179 255;
+  --c-violet: 167 139 250;
+  --c-pink: 244 114 182;
+  --c-amber: 251 191 36;
+  --c-green: 74 222 128;
+  --c-teal: 45 212 191;
 }
 
 html {
@@ -40,6 +54,44 @@ body {
 
 .mask-fade-b {
   mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    rgb(var(--c-blue)) 0%,
+    rgb(var(--c-violet)) 35%,
+    rgb(var(--c-pink)) 65%,
+    rgb(var(--c-amber)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ring-gradient {
+  background: conic-gradient(
+    from 180deg,
+    rgb(var(--c-blue)),
+    rgb(var(--c-violet)),
+    rgb(var(--c-pink)),
+    rgb(var(--c-amber)),
+    rgb(var(--c-blue))
+  );
+}
+
+.btn-gradient {
+  background: linear-gradient(
+    100deg,
+    rgb(var(--c-blue)),
+    rgb(var(--c-violet)) 55%,
+    rgb(var(--c-pink))
+  );
+  color: #fff;
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.05) saturate(1.1);
 }
 
 @layer utilities {

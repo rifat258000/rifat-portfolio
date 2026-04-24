@@ -72,7 +72,7 @@ export function Contact() {
           </label>
           <button
             type="submit"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
+            className="btn-gradient mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition"
           >
             Send message
           </button>

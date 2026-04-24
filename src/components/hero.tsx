@@ -22,19 +22,29 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden px-6 pt-36 pb-24 md:pt-44 md:pb-32">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 mask-fade-b opacity-60"
+        className="pointer-events-none absolute inset-0 -z-10 mask-fade-b opacity-80"
         aria-hidden
       >
-        <div className="absolute left-1/2 top-24 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/20 via-accent/0 to-fuchsia-400/20 blur-3xl" />
+        <div className="absolute left-1/2 top-10 h-[700px] w-[1100px] -translate-x-1/2 rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(45% 45% at 30% 40%, rgb(var(--c-blue) / 0.35), transparent 70%), radial-gradient(45% 45% at 65% 35%, rgb(var(--c-violet) / 0.35), transparent 70%), radial-gradient(45% 45% at 50% 70%, rgb(var(--c-pink) / 0.3), transparent 70%), radial-gradient(40% 40% at 80% 70%, rgb(var(--c-amber) / 0.3), transparent 70%)",
+          }}
+        />
       </div>
       <div className="mx-auto max-w-3xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-full border border-border bg-subtle text-xl font-semibold tracking-tight"
+          className="relative mx-auto mb-6 grid h-20 w-20 place-items-center"
         >
-          {profile.avatarInitials}
+          <div className="ring-gradient absolute inset-0 rounded-full p-[2px]">
+            <div className="h-full w-full rounded-full bg-bg" />
+          </div>
+          <span className="relative text-xl font-semibold tracking-tight">
+            {profile.avatarInitials}
+          </span>
         </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
@@ -42,7 +52,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.05 }}
           className="text-balance text-5xl font-semibold tracking-tight md:text-7xl"
         >
-          {profile.name}
+          <span className="text-gradient">{profile.name}</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -60,7 +70,7 @@ export function Hero() {
         >
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg shadow-card transition hover:shadow-cardHover"
+            className="btn-gradient inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium shadow-card transition hover:shadow-cardHover"
           >
             View projects
             <ArrowRight className="h-4 w-4" />
